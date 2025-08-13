@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Dean Academy - Seerah Quiz Adventure</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .answer-btn { transition: all 0.3s ease; }
+        .answer-btn:hover { transform: translateY(-2px); }
+        .correct { background: linear-gradient(135deg, #10b981, #059669); }
+        .incorrect { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .streak-flame { animation: flicker 1.5s ease-in-out infinite alternate; }
+        @keyframes flicker { 0% { opacity: 1; } 100% { opacity: 0.8; } }
+        .confetti { animation: confetti-fall 2s ease-out; }
+        @keyframes confetti-fall { 0% { transform: translateY(-100px) rotate(0deg); opacity: 1; } 100% { transform: translateY(300px) rotate(360deg); opacity: 0; } }
+        .badge-glow { box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+        .progress-bar { transition: width 0.8s ease-in-out; }
+        .zen-brand { background: linear-gradient(135deg, #8B5CF6, #06B6D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .islamic-pattern { background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f8fafc' fill-opacity='0.03'%3E%3Cpath d='M20 20c0-11.046-8.954-20-20-20v20h20zm0 0c11.046 0 20 8.954 20 20H20V20z'/%3E%3C/g%3E%3C/svg%3E"); }
+    </style>
+</head>
+<body class="bg-gray-50 islamic-pattern min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold zen-brand mb-2">
+                <i class="fas fa-mosque mr-2"></i>
+                Zen Dean Academy
+            </h1>
+            <p class="text-2xl font-semibold text-gray-700">Seerah Quiz Adventure</p>
+            <p class="text-gray-600 mt-2">Journey through the life of Prophet Muhammad ﷺ</p>
+        </header>
+
+        <!-- Player Profile (Hidden initially) -->
+        <div id="playerProfile" class="hidden bg-white rounded-xl card-shadow p-6 mb-6">
+            <div class="flex items-center space-x-4">
+                <div id="playerAvatar" class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-400 to-blue-400 flex items-center justify-center text-white text-xl font-bold"></div>
+                <div>
+                    <h3 id="playerName" class="text-xl font-semibold text-gray-800"></h3>
+                    <p id="playerDetails" class="text-gray-600"></p>
+                </div>
+                <div class="ml-auto">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-center">
+                            <div id="playerLevel" class="text-2xl font-bold text-purple-600">1</div>
+                            <div class="text-sm text-gray-600">Level</div>
+                        </div>
+                        <div class="text-center">
+                            <div id="streakCounter" class="text-2xl font-bold text-orange-500">0</div>
+                            <div class="text-sm text-gray-600">Streak</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Age Selection Screen -->
+        <div id="ageSelection" class="bg-white rounded-xl card-shadow p-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">
+                <i class="fas fa-user-friends mr-2 text-purple-500"></i>
+                Choose Your Learning Path
+            </h2>
+            <p class="text-gray-600 mb-8">Select your age group for the best learning experience</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button onclick="selectAge('5-7')" class="age-btn p-6 border-2 border-purple-200 rounded-xl hover:border-purple-400 hover:bg-purple-50 transition-all">
+                    <i class="fas fa-child text-3xl text-purple-400 mb-3"></i>
+                    <h3 class="font-semibold text-gray-800">Ages 5-7</h3>
+                    <p class="text-sm text-gray-600">Simple & Fun</p>
+                </button>
+                <button onclick="selectAge('8-12')" class="age-btn p-6 border-2 border-blue-200 rounded-xl hover:border-blue-400 hover:bg-blue-50 transition-all">
+                    <i class="fas fa-graduation-cap text-3xl text-blue-400 mb-3"></i>
+                    <h3 class="font-semibold text-gray-800">Ages 8-12</h3>
+                    <p class="text-sm text-gray-600">Learn & Explore</p>
+                </button>
+                <button onclick="selectAge('13-16')" class="age-btn p-6 border-2 border-green-200 rounded-xl hover:border-green-400 hover:bg-green-50 transition-all">
+                    <i class="fas fa-book-open text-3xl text-green-400 mb-3"></i>
+                    <h3 class="font-semibold text-gray-800">Ages 13-16</h3>
+                    <p class="text-sm text-gray-600">Think & Analyze</p>
+                </button>
+                <button onclick="selectAge('16+')" class="age-btn p-6 border-2 border-red-200 rounded-xl hover:border-red-400 hover:bg-red-50 transition-all">
+                    <i class="fas fa-university text-3xl text-red-400 mb-3"></i>
+                    <h3 class="font-semibold text-gray-800">Ages 16+</h3>
+                    <p class="text-sm text-gray-600">Deep Study</p>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Interface -->
+        <div id="quizInterface" class="hidden">
+            <!-- Progress Bar -->
+            <div class="bg-white rounded-xl card-shadow p-6 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Quiz Progress</h3>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-fire streak-flame text-orange-500 mr-1"></i>
+                            <span id="currentStreak" class="font-bold text-orange-500">0</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-500 mr-1"></i>
+                            <span id="currentScore" class="font-bold text-purple-600">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="progressBar" class="progress-bar bg-gradient-to-r from-purple-500 to-blue-500 h-3 rounded-full" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between text-sm text-gray-600 mt-2">
+                    <span>Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></span>
+                    <span id="timeRemaining" class="font-semibold">20s</span>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-xl card-shadow p-8 mb-6">
+                <div class="text-center mb-6">
+                    <div id="questionCategory" class="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium mb-4"></div>
+                    <h2 id="questionText" class="text-xl md:text-2xl font-semibold text-gray-800 leading-relaxed"></h2>
+                </div>
+
+                <div id="answerOptions" class="space-y-3">
+                    <!-- Answer options will be populated here -->
+                </div>
+
+                <div id="timer" class="w-full bg-gray-200 rounded-full h-2 mt-6">
+                    <div id="timerBar" class="bg-gradient-to-r from-green-400 to-yellow-400 h-2 rounded-full transition-all duration-1000" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <!-- Feedback Card (Hidden initially) -->
+            <div id="feedbackCard" class="hidden bg-white rounded-xl card-shadow p-6 mb-6">
+                <div id="feedbackContent"></div>
+                <button id="nextButton" onclick="nextQuestion()" class="w-full mt-4 bg-gradient-to-r from-purple-500 to-blue-500 text-white py-3 px-6 rounded-xl font-semibold hover:from-purple-600 hover:to-blue-600 transition-all">
+                    Next Question <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Registration Modal -->
+        <div id="registrationModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white rounded-xl p-8 m-4 max-w-md w-full">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+                    <i class="fas fa-user-plus text-purple-500 mr-2"></i>
+                    Great job completing your first quiz!
+                </h3>
+                <p class="text-gray-600 mb-6 text-center">Would you like to save your progress and continue your learning journey?</p>
+                
+                <div class="space-y-4 mb-6">
+                    <button onclick="showRegistrationForm()" class="w-full bg-gradient-to-r from-purple-500 to-blue-500 text-white py-3 px-6 rounded-xl font-semibold hover:from-purple-600 hover:to-blue-600 transition-all">
+                        <i class="fas fa-save mr-2"></i>
+                        Register to Save Progress
+                    </button>
+                    <button onclick="continueAsGuest()" class="w-full border-2 border-gray-300 text-gray-700 py-3 px-6 rounded-xl font-semibold hover:border-gray-400 transition-all">
+                        <i class="fas fa-user-secret mr-2"></i>
+                        Continue as Guest
+                    </button>
+                </div>
+                
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
+                    <div class="flex">
+                        <i class="fas fa-exclamation-triangle text-yellow-400 mr-2 mt-1"></i>
+                        <p class="text-sm text-yellow-800">
+                            <strong>Note:</strong> Guest progress will be lost when you close the browser.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="registrationForm" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white rounded-xl p-8 m-4 max-w-md w-full">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                    <i class="fas fa-user-edit text-purple-500 mr-2"></i>
+                    Join Zen Dean Academy
+                </h3>
+                
+                <form id="registrationFormData" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" id="playerNameInput" required class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Age</label>
+                        <input type="number" id="playerAgeInput" min="5" max="99" required class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                        <select id="playerGenderInput" required class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                        <input type="text" id="playerLocationInput" required class="w-full px-3 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="City, Country">
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-gradient-to-r from-purple-500 to-blue-500 text-white py-3 px-6 rounded-xl font-semibold hover:from-purple-600 hover:to-blue-600 transition-all">
+                        <i class="fas fa-check mr-2"></i>
+                        Complete Registration
+                    </button>
+                </form>
+                
+                <button onclick="hideRegistrationForm()" class="w-full mt-3 text-gray-500 hover:text-gray-700 transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Summary -->
+        <div id="quizSummary" class="hidden bg-white rounded-xl card-shadow p-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-trophy text-yellow-500 mr-2"></i>
+                Quiz Complete!
+            </h2>
+            <div id="summaryContent" class="mb-6"></div>
+            <div id="badgesEarned" class="mb-6"></div>
+            <button onclick="startNewQuiz()" class="bg-gradient-to-r from-purple-500 to-blue-500 text-white py-3 px-8 rounded-xl font-semibold hover:from-purple-600 hover:to-blue-600 transition-all">
+                <i class="fas fa-redo mr-2"></i>
+                Take Another Quiz
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let gameState = {
+            currentAge: null,
+            currentQuestion: 0,
+            totalQuestions: 10,
+            score: 0,
+            streak: 0,
+            maxStreak: 0,
+            correctAnswers: 0,
+            timeRemaining: 0,
+            timer: null,
+            questions: [],
+            answers: [],
+            isRegistered: false,
+            playerData: null,
+            badges: [],
+            level: 1,
+            xp: 0
+        };
+
+        // Age-specific Question Banks
+        const questionBanks = {
+            '5-7': [
+                {
+                    id: 1,
+                    category: "Early Life",
+                    question: "What was the name of the Prophet Muhammad's ﷺ mother?",
+                    options: ["Amina", "Khadijah", "Aisha", "Fatimah"],
+                    correct: 0,
+                    explanation: "The Prophet's ﷺ mother was Amina bint Wahb. She was known for her good character.",
+                    difficulty: 1,
+                    reference: "The Sealed Nectar - Early Life"
+                },
+                {
+                    id: 2,
+                    category: "Birthplace",
+                    question: "Where was Prophet Muhammad ﷺ born?",
+                    options: ["Makkah", "Madinah", "Taif", "Yemen"],
+                    correct: 0,
+                    explanation: "Prophet Muhammad ﷺ was born in the holy city of Makkah, where the Kaaba is located.",
+                    difficulty: 1,
+                    reference: "The Sealed Nectar - Birth"
+                },
+                {
+                    id: 3,
+                    category: "Childhood",
+                    question: "Who took care of baby Muhammad ﷺ in the desert?",
+                    options: ["Halimah", "Amina", "Khadijah", "Safiyyah"],
+                    correct: 0,
+                    explanation: "Halimah As-Sa'diyah was the kind woman who nursed baby Muhammad ﷺ in the desert.",
+                    difficulty: 1,
+                    reference: "The Sealed Nectar - Nursing Period"
+                },
+                {
+                    id: 4,
+                    category: "Family",
+                    question: "Who was the Prophet's ﷺ grandfather?",
+                    options: ["Abdul Muttalib", "Abu Talib", "Abu Bakr", "Umar"],
+                    correct: 0,
+                    explanation: "Abdul Muttalib was the Prophet's ﷺ loving grandfather who took care of him.",
+                    difficulty: 1,
+                    reference: "The Sealed Nectar - Family Background"
+                },
+                {
+                    id: 5,
+                    category: "Character",
+                    question: "What did people call Muhammad ﷺ because he was so honest?",
+                    options: ["As-Sadiq Al-Amin", "Al-Karim", "Ar-Rahman", "Al-Hakeem"],
+                    correct: 0,
+                    explanation: "People called him As-Sadiq Al-Amin, which means 'The Truthful and Trustworthy'.",
+                    difficulty: 2,
+                    reference: "The Sealed Nectar - Character"
+                },
+                {
+                    id: 6,
+                    category: "First Wife",
+                    question: "Who was the Prophet's ﷺ first wife?",
+                    options: ["Khadijah", "Aisha", "Hafsa", "Zainab"],
+                    correct: 0,
+                    explanation: "Khadijah was the Prophet's ﷺ first wife. She was a kind and wealthy lady who believed in him.",
+                    difficulty: 1,
+                    reference: "The Sealed Nectar - Marriage"
+                },
+                {
+                    id: 7,
+                    category: "Cave",
+                    question: "In which cave did the Prophet ﷺ like to pray alone?",
+                    options: ["Cave Hira", "Cave Thawr", "Cave Uhud", "Cave Nur"],
+                    correct: 0,
+                    explanation: "Prophet Muhammad ﷺ used to pray alone in Cave Hira on Mount Nur.",
+                    difficulty: 2,
+                    reference: "The Sealed Nectar - Before Prophethood"
+                },
+                {
+                    id: 8,
+                    category: "Angel",
+                    question: "Which angel brought the first message from Allah?",
+                    options: ["Angel Jibril", "Angel Mikail", "Angel Israfil", "Angel Malik"],
+                    correct: 0,
+                    explanation: "Angel Jibril (Gabriel) brought the first verses of the Quran to Prophet Muhammad ﷺ.",
+                    difficulty: 2,
+                    reference: "The Sealed Nectar - First Revelation"
+                },
+                {
+                    id: 9,
+                    category: "Migration",
+                    question: "What do we call the Prophet's ﷺ journey from Makkah to Madinah?",
+                    options: ["Hijrah", "Hajj", "Umrah", "Safar"],
+                    correct: 0,
+                    explanation: "The Hijrah was the important journey when Muslims moved from Makkah to Madinah for safety.",
+                    difficulty: 2,
+                    reference: "The Sealed Nectar - Migration"
+                },
+                {
+                    id: 10,
+                    category: "Friend",
+                    question: "Who was the Prophet's ﷺ best friend who went with him on the Hijrah?",
+                    options: ["Abu Bakr", "Umar", "Ali", "Uthman"],
+                    correct: 0,
+                    explanation: "Abu Bakr was the Prophet's ﷺ dear friend who traveled with him during the Hijrah.",
+                    difficulty: 2,
+                    reference: "The Sealed Nectar - Hijrah Companion"
+                }
+            ],
+            '8-12': [
+                {
+                    id: 11,
+                    category: "Lineage",
+                    question: "Which tribe did Prophet Muhammad ﷺ belong to?",
+                    options: ["Quraysh", "Aws", "Khazraj", "Thaqif"],
+                    correct: 0,
+                    explanation: "Prophet Muhammad ﷺ belonged to the noble Quraysh tribe, specifically the Banu Hashim clan.",
+                    difficulty: 2,
+                    reference: "The Sealed Nectar - Tribal Background"
+                },
+                {
+                    id: 12,
+                    category: "Trade",
+                    question: "What was Muhammad's ﷺ profession before becoming a Prophet?",
+                    options: ["Merchant trader", "Shepherd", "Blacksmith", "Teacher"],
+                    correct: 0,
+                    explanation: "Muhammad ﷺ was known as an honest and skilled merchant who traded goods for Khadijah's business.",
+                    difficulty: 2,
+                    reference: "The Sealed Nectar - Pre-Prophethood Career"
+                },
+                {
+                    id: 13,
+                    category: "Revelation",
+                    question: "At what age did Prophet Muhammad ﷺ receive his first revelation?",
+                    options: ["40 years old", "35 years old", "45 years old", "30 years old"],
+                    correct: 0,
+                    explanation: "Prophet Muhammad ﷺ was 40 years old when he received the first revelation in Cave Hira.",
+                    difficulty: 2,
+                    reference: "The Sealed Nectar - Beginning of Prophethood"
+                },
+                {
+                    id: 14,
+                    category: "Opposition",
+                    question: "Who was the Prophet's ﷺ uncle who opposed Islam?",
+                    options: ["Abu Lahab", "Abu Talib", "Hamzah", "Abbas"],
+                    correct: 0,
+                    explanation: "Abu Lahab was the Prophet's ﷺ uncle who strongly opposed Islam and treated Muslims badly.",
+                    difficulty: 3,
+                    reference: "The Sealed Nectar - Early Opposition"
+                },
+                {
+                    id: 15,
+                    category: "Migration",
+                    question: "Which city welcomed the Muslims during their first migration?",
+                    options: ["Abyssinia (Ethiopia)", "Yemen", "Syria", "Iraq"],
+                    correct: 0,
+                    explanation: "Some Muslims migrated to Abyssinia where the Christian king An-Najashi protected them.",
+                    difficulty: 3,
+                    reference: "The Sealed Nectar - First Migration"
+                },
+                {
+                    id: 16,
+                    category: "Night Journey",
+                    question: "What is the Arabic name for the Prophet's ﷺ night journey to Jerusalem?",
+                    options: ["Isra", "Miraj", "Hijrah", "Umrah"],
+                    correct: 0,
+                    explanation: "Isra refers to the miraculous night journey from Makkah to Jerusalem (Al-Aqsa Mosque).",
+                    difficulty: 3,
+                    reference: "The Sealed Nectar - Night Journey"
+                },
+                {
+                    id: 17,
+                    category: "Companions",
+                    question: "Who was the first man to accept Islam?",
+                    options: ["Abu Bakr", "Ali", "Umar", "Uthman"],
+                    correct: 0,
+                    explanation: "Abu Bakr As-Siddiq was the first adult man to believe in Islam and support the Prophet ﷺ.",
+                    difficulty: 2,
+                    reference: "The Sealed Nectar - Early Converts"
+                },
+                {
+                    id: 18,
+                    category: "Madinah",
+                    question: "What was the original name of Madinah before Islam?",
+                    options: ["Yathrib", "Khaybar", "Uhud", "Quba"],
+                    correct: 0,
+                    explanation: "Madinah was originally called Yathrib before the Prophet ﷺ migrated there and it became the 'City of Light'.",
+                    difficulty: 3,
+                    reference: "The Sealed Nectar - Madinah Background"
+                },
+                {
+                    id: 19,
+                    category: "Constitution",
+                    question: "What important document did the Prophet ﷺ create in Madinah for all communities?",
+                    options: ["Constitution of Madinah", "Treaty of Hudaybiyyah", "Pact of Najran", "Charter of Rights"],
+                    correct: 0,
+                    explanation: "The Constitution of Madinah established rights and duties for all people living in Madinah, including non-Muslims.",
+                    difficulty: 3,
+                    reference: "The Sealed Nectar - Madinah Constitution"
+                },
+                {
+                    id: 20,
+                    category: "Final Sermon",
+                    question: "Where did the Prophet ﷺ deliver his famous final sermon?",
+                    options: ["Mount Arafat", "Mount Uhud", "Mount Hira", "Mount Thawr"],
+                    correct: 0,
+                    explanation: "The Prophet ﷺ delivered his final sermon at Mount Arafat during his farewell pilgrimage (Hajj).",
+                    difficulty: 3,
+                    reference: "The Sealed Nectar - Farewell Pilgrimage"
+                }
+            ],
+            '13-16': [
+                {
+                    id: 21,
+                    category: "Pre-Islamic Arabia",
+                    question: "What were the main problems in Arabian society before Islam?",
+                    options: ["Tribal warfare, idol worship, oppression of women", "Lack of trade, no cities, no poetry", "Too much education, too many books", "No camels, no desert travel"],
+                    correct: 0,
+                    explanation: "Pre-Islamic Arabia suffered from constant tribal conflicts, widespread idol worship, and severe social injustices, especially against women and the poor.",
+                    difficulty: 3,
+                    reference: "The Sealed Nectar - Arabian Peninsula Before Islam"
+                },
+                {
+                    id: 22,
+                    category: "Strategic Thinking",
+                    question: "Why did the Prophet ﷺ choose to migrate to Madinah specifically?",
+                    options: ["Yathrib tribes had invited him and offered protection", "It was the closest city to Makkah", "It had the best trade routes", "His family lived there"],
+                    correct: 0,
+                    explanation: "The Aws and Khazraj tribes of Yathrib had pledged to protect the Prophet ﷺ and Islam, making it a safe haven for the growing Muslim community.",
+                    difficulty: 4,
+                    reference: "The Sealed Nectar - Pledges of Aqabah"
+                },
+                {
+                    id: 23,
+                    category: "Battle Strategy",
+                    question: "What was the main reason for the Muslim victory at the Battle of Badr?",
+                    options: ["Divine assistance and strategic positioning", "Superior numbers and weapons", "Surprise night attack", "Help from Jewish tribes"],
+                    correct: 0,
+                    explanation: "Despite being outnumbered 3:1, Muslims won through Divine assistance, strong faith, strategic positioning near the water source, and excellent leadership.",
+                    difficulty: 4,
+                    reference: "The Sealed Nectar - Battle of Badr"
+                },
+                {
+                    id: 24,
+                    category: "Diplomatic Relations",
+                    question: "What was the strategic significance of the Treaty of Hudaybiyyah?",
+                    options: ["It allowed peaceful spread of Islam through da'wah", "It gave Muslims control of Makkah immediately", "It ended all warfare permanently", "It converted all Arab tribes to Islam"],
+                    correct: 0,
+                    explanation: "The treaty created a 10-year peace that allowed Islam to spread through peaceful means, resulting in more conversions than years of warfare.",
+                    difficulty: 4,
+                    reference: "The Sealed Nectar - Treaty of Hudaybiyyah"
+                },
+                {
+                    id: 25,
+                    category: "Social Reform",
+                    question: "How did Islam transform the status of women in Arabian society?",
+                    options: ["Gave them inheritance, education, and legal rights", "Made them rulers of tribes", "Removed them from society completely", "Made no changes to their status"],
+                    correct: 0,
+                    explanation: "Islam revolutionized women's rights by granting them inheritance, the right to education, legal protection, and dignity - rights they never had in pre-Islamic Arabia.",
+                    difficulty: 4,
+                    reference: "The Sealed Nectar - Social Reforms"
+                },
+                {
+                    id: 26,
+                    category: "Economic Justice",
+                    question: "What economic system did Islam introduce to help the poor?",
+                    options: ["Zakat (obligatory charity) and prohibition of usury", "Free trade with no regulations", "Government ownership of all property", "Equal distribution of all wealth"],
+                    correct: 0,
+                    explanation: "Islam established Zakat as a pillar of faith and prohibited usury (riba), creating a system that redistributes wealth and protects the poor from exploitation.",
+                    difficulty: 4,
+                    reference: "The Sealed Nectar - Economic Principles"
+                },
+                {
+                    id: 27,
+                    category: "Leadership Qualities",
+                    question: "Which leadership quality of the Prophet ﷺ was most evident during the Battle of Uhud?",
+                    options: ["Taking responsibility for defeats and learning from mistakes", "Never making any military errors", "Always winning every battle", "Avoiding difficult situations"],
+                    correct: 0,
+                    explanation: "After the initial setback at Uhud, the Prophet ﷺ showed true leadership by taking responsibility, maintaining morale, and turning the experience into valuable lessons.",
+                    difficulty: 4,
+                    reference: "The Sealed Nectar - Battle of Uhud"
+                },
+                {
+                    id: 28,
+                    category: "International Relations",
+                    question: "Why did the Prophet ﷺ send letters to world leaders like Heraclius and Chosroes?",
+                    options: ["To invite them to Islam and establish diplomatic relations", "To threaten them with war", "To ask for military alliance", "To request trade agreements"],
+                    correct: 0,
+                    explanation: "The Prophet ﷺ sent diplomatic letters to world leaders inviting them to Islam, showing that his message was universal and establishing early international relations.",
+                    difficulty: 4,
+                    reference: "The Sealed Nectar - Letters to Kings"
+                },
+                {
+                    id: 29,
+                    category: "Conquest of Makkah",
+                    question: "What was the Prophet's ﷺ approach when he conquered Makkah?",
+                    options: ["General amnesty and forgiveness for former enemies", "Punishment for all who opposed Islam", "Exile of all non-Muslims", "Destruction of the entire city"],
+                    correct: 0,
+                    explanation: "The Prophet ﷺ showed unprecedented mercy by declaring general amnesty, forgiving even his worst enemies, and allowing people to choose Islam freely.",
+                    difficulty: 4,
+                    reference: "The Sealed Nectar - Conquest of Makkah"
+                },
+                {
+                    id: 30,
+                    category: "Legacy",
+                    question: "What was the most lasting impact of the Prophet's ﷺ method of spreading Islam?",
+                    options: ["Emphasis on education, character, and peaceful persuasion", "Military conquest of all neighboring lands", "Forced conversion of entire populations", "Isolation from other communities"],
+                    correct: 0,
+                    explanation: "The Prophet ﷺ emphasized education, personal character development, and peaceful persuasion, creating a lasting methodology for spreading Islam through example and wisdom.",
+                    difficulty: 4,
+                    reference: "The Sealed Nectar - Methodology of Da'wah"
+                }
+            ],
+            '16+': [
+                {
+                    id: 31,
+                    category: "Historiographical Analysis",
+                    question: "What distinguishes the biographical methodology in Ar-Raheeq Al-Makhtum from earlier Seerah works?",
+                    options: ["Chronological narrative with authentic source verification", "Mystical interpretation of events", "Purely theological analysis", "Focus on miraculous events only"],
+                    correct: 0,
+                    explanation: "Safi-ur-Rahman al-Mubarakpuri employed rigorous historical methodology, chronological organization, and authentic source verification, distinguishing it from traditional hagiographical approaches.",
+                    difficulty: 5,
+                    reference: "The Sealed Nectar - Methodological Introduction"
+                },
+                {
+                    id: 32,
+                    category: "Socio-Political Context",
+                    question: "How did the tribal honor system (muruwah) both facilitate and hinder the early spread of Islam?",
+                    options: ["It protected converts through tribal loyalty but also created blood feuds", "It only helped Islam spread faster", "It completely prevented any conversions", "It had no impact on religious conversion"],
+                    correct: 0,
+                    explanation: "The muruwah system provided protection for new Muslims through tribal obligations, but also created intense opposition when conversion challenged tribal authority and economic interests.",
+                    difficulty: 5,
+                    reference: "The Sealed Nectar - Tribal Dynamics and Early Islam"
+                },
+                {
+                    id: 33,
+                    category: "Economic Transformation",
+                    question: "Analyze the economic implications of the Hijrah on both Makkan and Madinan societies.",
+                    options: ["Disrupted Makkan trade while creating new economic alliances in Madinah", "Had no economic impact on either society", "Only benefited Makkah economically", "Destroyed the economy of both cities"],
+                    correct: 0,
+                    explanation: "The Hijrah disrupted Makkan caravan trade routes and economic networks while establishing new economic partnerships and systems in Madinah, fundamentally altering regional commerce.",
+                    difficulty: 5,
+                    reference: "The Sealed Nectar - Economic Consequences of Migration"
+                },
+                {
+                    id: 34,
+                    category: "Theological Development",
+                    question: "How did the Makkan vs. Madinan revelations reflect the evolving needs of the Muslim community?",
+                    options: ["Makkan focused on theology; Madinan on law and governance", "Both periods had identical revelations", "Only Makkan revelations were authentic", "Madinan revelations were purely military"],
+                    correct: 0,
+                    explanation: "Makkan revelations emphasized monotheism, eschatology, and moral reformation for individual believers, while Madinan revelations addressed community governance, legal frameworks, and social organization.",
+                    difficulty: 5,
+                    reference: "The Sealed Nectar - Revelational Periodization"
+                },
+                {
+                    id: 35,
+                    category: "Comparative Religion",
+                    question: "What was the Prophet's ﷺ approach to existing Abrahamic communities in Madinah?",
+                    options: ["Constitutional pluralism with defined rights and responsibilities", "Immediate conversion or expulsion", "Complete separation and isolation", "Absorption into Islamic law exclusively"],
+                    correct: 0,
+                    explanation: "The Constitution of Madinah established a multi-religious city-state with defined rights, responsibilities, and autonomous jurisdiction for each community while maintaining Islamic political leadership.",
+                    difficulty: 5,
+                    reference: "The Sealed Nectar - Constitution of Madinah"
+                },
+                {
+                    id: 36,
+                    category: "Military Strategy",
+                    question: "What strategic principles can be derived from the Prophet's ﷺ approach to the Battle of the Trench?",
+                    options: ["Defensive innovation, psychological warfare, and diplomatic division", "Pure offensive strategy with maximum force", "Avoiding all conflict through negotiation", "Relying solely on miraculous intervention"],
+                    correct: 0,
+                    explanation: "The Battle of the Trench demonstrated innovative defensive tactics (the trench itself), psychological warfare to demoralize enemies, and diplomatic efforts to divide the coalition.",
+                    difficulty: 5,
+                    reference: "The Sealed Nectar - Battle of the Trench"
+                },
+                {
+                    id: 37,
+                    category: "Legal Foundations",
+                    question: "How did the Prophet ﷺ establish precedents for Islamic jurisprudence through his judicial decisions?",
+                    options: ["Created flexible principles adaptable to changing circumstances", "Established rigid laws that could never change", "Only made religious rulings, never civil ones", "Delegated all legal matters to others"],
+                    correct: 0,
+                    explanation: "The Prophet ﷺ established legal principles through his decisions that combined divine guidance with practical wisdom, creating a framework that could adapt to various circumstances while maintaining core values.",
+                    difficulty: 5,
+                    reference: "The Sealed Nectar - Judicial Precedents"
+                },
+                {
+                    id: 38,
+                    category: "Diplomatic Innovation",
+                    question: "Analyze the long-term strategic vision demonstrated in the Treaty of Hudaybiyyah.",
+                    options: ["Prioritized peaceful expansion over immediate territorial gains", "Showed weakness and surrender to enemies", "Was a temporary tactical retreat only", "Focused solely on military advantages"],
+                    correct: 0,
+                    explanation: "The treaty demonstrated visionary leadership by sacrificing short-term territorial gains for long-term strategic advantages: peaceful propagation, diplomatic legitimacy, and sustainable growth.",
+                    difficulty: 5,
+                    reference: "The Sealed Nectar - Strategic Analysis of Hudaybiyyah"
+                },
+                {
+                    id: 39,
+                    category: "Social Engineering",
+                    question: "What methods did the Prophet ﷺ use to transform tribal society into a universal community (Ummah)?",
+                    options: ["Brotherhood system, shared rituals, and common purpose", "Forced abandonment of all tribal customs", "Maintaining strict tribal segregation", "Creating a new exclusive elite class"],
+                    correct: 0,
+                    explanation: "The Prophet ﷺ created the Ansari-Muhajir brotherhood, established shared Islamic rituals transcending tribal identity, and unified diverse groups under common Islamic purpose and values.",
+                    difficulty: 5,
+                    reference: "The Sealed Nectar - Formation of the Ummah"
+                },
+                {
+                    id: 40,
+                    category: "Historical Impact",
+                    question: "What factors made the Arabian Peninsula an ideal launching point for global Islamic expansion?",
+                    options: ["Geographic centrality, tribal military culture, and merchant networks", "Advanced technology and large population", "Existing Islamic traditions and culture", "Support from major world empires"],
+                    correct: 0,
+                    explanation: "Arabia's central location between major civilizations, the Arabs' military prowess and mobility, and extensive trade networks created ideal conditions for rapid expansion of Islamic civilization.",
+                    difficulty: 5,
+                    reference: "The Sealed Nectar - Arabia as Launching Point"
+                }
+            ]
+        };
+
+        // Badge System
+        const badges = [
+            { id: 'first_quiz', name: 'First Steps', description: 'Completed your first quiz', icon: 'fas fa-baby' },
+            { id: 'streak_5', name: 'Consistent Learner', description: '5-day learning streak', icon: 'fas fa-fire' },
+            { id: 'makkan_expert', name: 'Makkan Explorer', description: 'Mastered Early Makkan period', icon: 'fas fa-kaaba' },
+            { id: 'madinan_scholar', name: 'Madinan Scholar', description: 'Mastered Madinan period', icon: 'fas fa-mosque' },
+            { id: 'treaty_master', name: 'Treaty Strategist', description: 'Excellent in diplomatic questions', icon: 'fas fa-handshake' },
+            { id: 'battle_historian', name: 'Battle Historian', description: 'Expert in Islamic battles', icon: 'fas fa-shield-alt' },
+            { id: 'character_student', name: 'Character Student', description: 'Focused on Prophet\'s character', icon: 'fas fa-heart' },
+            { id: 'perfect_score', name: 'Perfect Performance', description: 'Scored 100% in a quiz', icon: 'fas fa-star' },
+            { id: 'speed_demon', name: 'Quick Thinker', description: 'Fast and accurate answers', icon: 'fas fa-bolt' },
+            { id: 'persistent', name: 'Never Give Up', description: 'Completed 10 quizzes', icon: 'fas fa-mountain' }
+        ];
+
+        // Initialize game
+        function initGame() {
+            loadGameState();
+            showAgeSelection();
+        }
+
+        // Age Selection
+        function selectAge(age) {
+            gameState.currentAge = age;
+            gameState.questions = shuffleArray([...questionBanks[age]]).slice(0, gameState.totalQuestions);
+            saveGameState();
+            startQuiz();
+        }
+
+        // Start Quiz
+        function startQuiz() {
+            document.getElementById('ageSelection').classList.add('hidden');
+            document.getElementById('quizInterface').classList.remove('hidden');
+            
+            // Show player profile if registered
+            if (gameState.isRegistered && gameState.playerData) {
+                showPlayerProfile();
+            }
+            
+            gameState.currentQuestion = 0;
+            gameState.score = 0;
+            gameState.correctAnswers = 0;
+            gameState.answers = [];
+            
+            loadQuestion();
+        }
+
+        // Load Question
+        function loadQuestion() {
+            if (gameState.currentQuestion >= gameState.questions.length) {
+                showQuizSummary();
+                return;
+            }
+
+            const question = gameState.questions[gameState.currentQuestion];
+            
+            // Update progress
+            document.getElementById('currentQuestion').textContent = gameState.currentQuestion + 1;
+            document.getElementById('totalQuestions').textContent = gameState.questions.length;
+            document.getElementById('progressBar').style.width = ((gameState.currentQuestion / gameState.questions.length) * 100) + '%';
+            
+            // Update display
+            document.getElementById('questionCategory').textContent = question.category;
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('currentScore').textContent = gameState.score;
+            document.getElementById('currentStreak').textContent = gameState.streak;
+            
+            // Create answer options
+            const optionsContainer = document.getElementById('answerOptions');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn w-full p-4 text-left border-2 border-gray-200 rounded-xl hover:border-purple-400 hover:bg-purple-50 transition-all font-medium';
+                button.innerHTML = `<span class="font-semibold text-purple-600">${String.fromCharCode(65 + index)})</span> ${option}`;
+                button.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+            
+            // Hide feedback card
+            document.getElementById('feedbackCard').classList.add('hidden');
+            
+            // Start timer
+            startTimer();
+        }
+
+        // Timer System
+        function startTimer() {
+            const baseTime = getTimerDuration();
+            gameState.timeRemaining = baseTime;
+            
+            const timerBar = document.getElementById('timerBar');
+            const timeDisplay = document.getElementById('timeRemaining');
+            
+            if (gameState.timer) clearInterval(gameState.timer);
+            
+            gameState.timer = setInterval(() => {
+                gameState.timeRemaining--;
+                timeDisplay.textContent = gameState.timeRemaining + 's';
+                
+                const percentage = (gameState.timeRemaining / baseTime) * 100;
+                timerBar.style.width = percentage + '%';
+                
+                if (percentage > 50) {
+                    timerBar.className = 'bg-gradient-to-r from-green-400 to-yellow-400 h-2 rounded-full transition-all duration-1000';
+                } else if (percentage > 25) {
+                    timerBar.className = 'bg-gradient-to-r from-yellow-400 to-orange-400 h-2 rounded-full transition-all duration-1000';
+                } else {
+                    timerBar.className = 'bg-gradient-to-r from-orange-400 to-red-400 h-2 rounded-full transition-all duration-1000';
+                }
+                
+                if (gameState.timeRemaining <= 0) {
+                    clearInterval(gameState.timer);
+                    selectAnswer(-1); // Time out
+                }
+            }, 1000);
+        }
+
+        function getTimerDuration() {
+            const durations = {
+                '5-7': 30,
+                '8-12': 25,
+                '13-16': 20,
+                '16+': 15
+            };
+            return durations[gameState.currentAge] || 20;
+        }
+
+        // Answer Selection
+        function selectAnswer(selectedIndex) {
+            if (gameState.timer) clearInterval(gameState.timer);
+            
+            const question = gameState.questions[gameState.currentQuestion];
+            const isCorrect = selectedIndex === question.correct;
+            const timeBonus = Math.max(0, gameState.timeRemaining * 2);
+            
+            // Disable all buttons
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach((btn, index) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-purple-400', 'hover:bg-purple-50');
+                
+                if (index === question.correct) {
+                    btn.classList.add('correct', 'text-white');
+                } else if (index === selectedIndex && !isCorrect) {
+                    btn.classList.add('incorrect', 'text-white');
+                }
+            });
+            
+            // Record answer
+            gameState.answers.push({
+                questionId: question.id,
+                selected: selectedIndex,
+                correct: question.correct,
+                isCorrect: isCorrect,
+                timeBonus: timeBonus
+            });
+            
+            // Update score and streak
+            if (isCorrect) {
+                const baseScore = 100 * (question.difficulty || 1);
+                const streakBonus = Math.min(gameState.streak * 10, 50);
+                const totalScore = baseScore + timeBonus + streakBonus;
+                
+                gameState.score += totalScore;
+                gameState.streak++;
+                gameState.correctAnswers++;
+                
+                if (gameState.streak > gameState.maxStreak) {
+                    gameState.maxStreak = gameState.streak;
+                }
+                
+                showFeedback(true, question, totalScore);
+            } else {
+                gameState.streak = 0;
+                showFeedback(false, question, 0);
+            }
+            
+            // Update XP and level
+            gameState.xp += isCorrect ? 50 : 10;
+            updateLevel();
+            
+            saveGameState();
+        }
+
+        // Show Feedback
+        function showFeedback(isCorrect, question, scoreEarned) {
+            const feedbackCard = document.getElementById('feedbackCard');
+            const feedbackContent = document.getElementById('feedbackContent');
+            
+            let feedbackHTML = '';
+            
+            if (isCorrect) {
+                feedbackHTML = `
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">🎉</div>
+                        <h3 class="text-2xl font-bold text-green-600 mb-2">Excellent!</h3>
+                        <p class="text-gray-700 mb-4">You earned ${scoreEarned} points!</p>
+                    </div>
+                `;
+            } else {
+                feedbackHTML = `
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">📚</div>
+                        <h3 class="text-2xl font-bold text-blue-600 mb-2">Let's Learn!</h3>
+                        <p class="text-gray-700 mb-4">The correct answer was: <strong>${question.options[question.correct]}</strong></p>
+                    </div>
+                `;
+            }
+            
+            feedbackHTML += `
+                <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded">
+                    <h4 class="font-semibold text-blue-800 mb-2">
+                        <i class="fas fa-lightbulb mr-2"></i>
+                        Zen's Key Takeaway
+                    </h4>
+                    <p class="text-blue-700">${question.explanation}</p>
+                    <p class="text-sm text-blue-600 mt-2 italic">Reference: ${question.reference}</p>
+                </div>
+            `;
+            
+            feedbackContent.innerHTML = feedbackHTML;
+            feedbackCard.classList.remove('hidden');
+            
+            // Add confetti for correct answers
+            if (isCorrect) {
+                createConfetti();
+            }
+        }
+
+        // Next Question
+        function nextQuestion() {
+            gameState.currentQuestion++;
+            loadQuestion();
+        }
+
+        // Quiz Summary
+        function showQuizSummary() {
+            // Check if this is the first quiz completion
+            const isFirstQuiz = !gameState.isRegistered && localStorage.getItem('hasCompletedQuiz') !== 'true';
+            
+            if (isFirstQuiz) {
+                localStorage.setItem('hasCompletedQuiz', 'true');
+                showRegistrationModal();
+                return;
+            }
+            
+            document.getElementById('quizInterface').classList.add('hidden');
+            document.getElementById('quizSummary').classList.remove('hidden');
+            
+            const percentage = Math.round((gameState.correctAnswers / gameState.questions.length) * 100);
+            const grade = getGrade(percentage);
+            
+            let summaryHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-purple-50 p-4 rounded-xl text-center">
+                        <div class="text-3xl font-bold text-purple-600">${gameState.score}</div>
+                        <div class="text-purple-800">Total Score</div>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-xl text-center">
+                        <div class="text-3xl font-bold text-green-600">${percentage}%</div>
+                        <div class="text-green-800">Accuracy</div>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-xl text-center">
+                        <div class="text-3xl font-bold text-orange-600">${gameState.maxStreak}</div>
+                        <div class="text-orange-800">Best Streak</div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-purple-500 to-blue-500 text-white p-6 rounded-xl mb-6">
+                    <h3 class="text-2xl font-bold mb-2">Grade: ${grade}</h3>
+                    <p class="text-purple-100">${getGradeMessage(grade)}</p>
+                </div>
+            `;
+            
+            document.getElementById('summaryContent').innerHTML = summaryHTML;
+            
+            // Check for new badges
+            checkAndAwardBadges();
+        }
+
+        // Registration System
+        function showRegistrationModal() {
+            document.getElementById('registrationModal').classList.remove('hidden');
+        }
+
+        function showRegistrationForm() {
+            document.getElementById('registrationModal').classList.add('hidden');
+            document.getElementById('registrationForm').classList.remove('hidden');
+        }
+
+        function hideRegistrationForm() {
+            document.getElementById('registrationForm').classList.add('hidden');
+            document.getElementById('registrationModal').classList.remove('hidden');
+        }
+
+        function continueAsGuest() {
+            document.getElementById('registrationModal').classList.add('hidden');
+            showQuizSummary();
+        }
+
+        // Registration Form Submission
+        document.getElementById('registrationFormData').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const playerData = {
+                name: document.getElementById('playerNameInput').value,
+                age: document.getElementById('playerAgeInput').value,
+                gender: document.getElementById('playerGenderInput').value,
+                location: document.getElementById('playerLocationInput').value,
+                registeredAt: new Date().toISOString()
+            };
+            
+            // Simulate email sending (in real app, this would be server-side)
+            sendRegistrationEmail(playerData);
+            
+            // Save player data
+            gameState.isRegistered = true;
+            gameState.playerData = playerData;
+            gameState.level = 1;
+            gameState.xp = 0;
+            
+            saveGameState();
+            
+            document.getElementById('registrationForm').classList.add('hidden');
+            showPlayerProfile();
+            showQuizSummary();
+        });
+
+        function sendRegistrationEmail(playerData) {
+            // In a real application, this would send an actual email
+            // For demonstration, we'll show a success message
+            console.log('Registration data would be sent to tajheel@gmail.com:', playerData);
+            
+            // You could integrate with services like EmailJS or a backend API here
+            // Example: emailjs.send('service_id', 'template_id', playerData);
+        }
+
+        // Player Profile Display
+        function showPlayerProfile() {
+            if (!gameState.isRegistered || !gameState.playerData) return;
+            
+            const profile = document.getElementById('playerProfile');
+            const avatar = document.getElementById('playerAvatar');
+            const nameElement = document.getElementById('playerName');
+            const detailsElement = document.getElementById('playerDetails');
+            const levelElement = document.getElementById('playerLevel');
+            const streakElement = document.getElementById('streakCounter');
+            
+            // Set avatar (first letter of name)
+            avatar.textContent = gameState.playerData.name.charAt(0).toUpperCase();
+            
+            // Set name and details
+            nameElement.textContent = gameState.playerData.name;
+            detailsElement.textContent = `Age ${gameState.playerData.age} • ${gameState.playerData.gender} • ${gameState.playerData.location}`;
+            
+            // Set level and streak
+            levelElement.textContent = gameState.level;
+            streakElement.textContent = gameState.maxStreak;
+            
+            profile.classList.remove('hidden');
+        }
+
+        // Badge System
+        function checkAndAwardBadges() {
+            const newBadges = [];
+            
+            // First quiz badge
+            if (!gameState.badges.includes('first_quiz')) {
+                newBadges.push('first_quiz');
+            }
+            
+            // Perfect score badge
+            if (gameState.correctAnswers === gameState.questions.length && !gameState.badges.includes('perfect_score')) {
+                newBadges.push('perfect_score');
+            }
+            
+            // Streak badges
+            if (gameState.maxStreak >= 5 && !gameState.badges.includes('streak_5')) {
+                newBadges.push('streak_5');
+            }
+            
+            // Add new badges
+            newBadges.forEach(badgeId => {
+                if (!gameState.badges.includes(badgeId)) {
+                    gameState.badges.push(badgeId);
+                }
+            });
+            
+            // Display badges
+            if (newBadges.length > 0) {
+                displayNewBadges(newBadges);
+            }
+            
+            saveGameState();
+        }
+
+        function displayNewBadges(newBadgeIds) {
+            const badgesContainer = document.getElementById('badgesEarned');
+            let badgesHTML = '<h4 class="text-lg font-semibold text-gray-800 mb-3">🏆 New Badges Earned!</h4><div class="flex flex-wrap gap-3">';
+            
+            newBadgeIds.forEach(badgeId => {
+                const badge = badges.find(b => b.id === badgeId);
+                if (badge) {
+                    badgesHTML += `
+                        <div class="badge-glow bg-gradient-to-r from-yellow-400 to-orange-400 text-white px-4 py-2 rounded-xl text-center">
+                            <i class="${badge.icon} text-xl mb-1"></i>
+                            <div class="text-sm font-semibold">${badge.name}</div>
+                        </div>
+                    `;
+                }
+            });
+            
+            badgesHTML += '</div>';
+            badgesContainer.innerHTML = badgesHTML;
+        }
+
+        // Utility Functions
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function getGrade(percentage) {
+            if (percentage >= 90) return 'A+';
+            if (percentage >= 80) return 'A';
+            if (percentage >= 70) return 'B+';
+            if (percentage >= 60) return 'B';
+            if (percentage >= 50) return 'C';
+            return 'Keep Learning!';
+        }
+
+        function getGradeMessage(grade) {
+            const messages = {
+                'A+': 'Outstanding! You have excellent knowledge of the Seerah!',
+                'A': 'Excellent work! You understand the Prophet\'s ﷺ life very well!',
+                'B+': 'Very good! Continue learning about our beloved Prophet ﷺ!',
+                'B': 'Good job! Keep studying to improve your knowledge!',
+                'C': 'Nice effort! Practice more to strengthen your understanding!',
+                'Keep Learning!': 'Every step counts! Keep learning about the Prophet ﷺ!'
+            };
+            return messages[grade] || 'Keep learning!';
+        }
+
+        function updateLevel() {
+            const newLevel = Math.floor(gameState.xp / 1000) + 1;
+            if (newLevel > gameState.level) {
+                gameState.level = newLevel;
+                // Could show level up animation here
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti fixed w-2 h-2 pointer-events-none z-50';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.borderRadius = '50%';
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, 2000);
+            }
+        }
+
+        function startNewQuiz() {
+            // Reset quiz state but keep player progress
+            gameState.currentQuestion = 0;
+            gameState.score = 0;
+            gameState.correctAnswers = 0;
+            gameState.answers = [];
+            gameState.questions = shuffleArray([...questionBanks[gameState.currentAge]]).slice(0, gameState.totalQuestions);
+            
+            document.getElementById('quizSummary').classList.add('hidden');
+            document.getElementById('quizInterface').classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        // Local Storage Functions
+        function saveGameState() {
+            localStorage.setItem('zenDeanQuizState', JSON.stringify(gameState));
+        }
+
+        function loadGameState() {
+            const saved = localStorage.getItem('zenDeanQuizState');
+            if (saved) {
+                const loadedState = JSON.parse(saved);
+                gameState = { ...gameState, ...loadedState };
+            }
+        }
+
+        function showAgeSelection() {
+            document.getElementById('ageSelection').classList.remove('hidden');
+            document.getElementById('quizInterface').classList.add('hidden');
+            document.getElementById('quizSummary').classList.add('hidden');
+        }
+
+        // Initialize the game when page loads
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
